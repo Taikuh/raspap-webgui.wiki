@@ -54,9 +54,11 @@ Because `netfilter-persistent save` saves the current live iptables rules, it co
 'iptables -t nat -A POSTROUTING -s 192.168.50.0\/24 ! -d 192.168.50.0\/24 -j MASQUERADE #RASPAP'
 ```
 
+`102.168.50.0`: the static IP of `uap0`
+
 ## OpenVPN config
 
-index.php > $page = openvpn_conf > DisplayOpenVPNConfig() > $_POST = SaveOpenVPNSettings > SaveOpenVPNConfig > `configauth.sh`
+index.php > $page = openvpn_conf > DisplayOpenVPNConfig() > $_POST = SaveOpenVPNSettings > SaveOpenVPNConfig() > `configauth.sh`
 
 `configauth.sh` adds the following lines into `rc.local` if they aren't in already:
 
@@ -65,3 +67,10 @@ index.php > $page = openvpn_conf > DisplayOpenVPNConfig() > $_POST = SaveOpenVPN
 "iptables -A FORWARD -i tun0 -o $interface -m state --state RELATED,ESTABLISHED -j ACCEPT #RASPAP"
 "iptables -A FORWARD -i wlan0 -o tun0 -j ACCEPT #RASPAP"
 ```
+
+`$interface`: `wlan0`  
+The third argument of `configauth.sh`, called by SaveOpenVPNConfig(), which is just RASPI_WIFI_CLIENT_INTERFACE, which defaults to `wlan0` as per config.php
+
+## Editing and Removing
+
+Besides the uninstall script, raspap doesn't seem to edit nor remove any of these rules once they are written to rc.local.
