@@ -1,3 +1,5 @@
+## HTTP -> HTTPS
+
 new files at
 - `/etc/lighttpd/ssl/$HOSTNAME.local` (default)
 - `/var/www/html/rootCA.pem` (fixed)
@@ -19,4 +21,23 @@ $SERVER["socket"] == ":80" {
     url.redirect = ( "^/(.*)" => "https://%1/$1" )
   }
 }
+```
+
+# Make Lighttpd listen to only certain IPs
+
+## HTTP & HTTPS
+
+Append to `/etc/lighttpd/lighttpd.conf`
+
+```
+server.bind = "xxx.xxx.xxx.xxx"
+```
+
+## HTTPS
+
+Change line to:
+
+```
+# $SERVER["socket"] == ":443" {
+$SERVER["socket"] == "xxx.xxx.xxx.xxx:443" {
 ```
